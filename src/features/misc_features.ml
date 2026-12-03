@@ -104,6 +104,33 @@ let check_file frame =
 [@@interactive]
 (*e: function [[Complex.check_file]] *)
 
+(* claude: returns true if the file of buf was modified on disk since we
+ * last read or saved it (as recorded in buf_mtime by check_file, reload,
+ * and update_time via saved_buffer_hooks). *)
+let changed_on_disk (buf : Efuns.buffer) : bool =
+  match buf.buf_filename with
+  | None -> false
+  | Some file ->
+      (try
+        let st = Unix.lstat file in
+        st.Unix.st_kind = Unix.S_REG &&
+        Var.get_local buf buf_mtime <> st.Unix.st_mtime
+      with _ -> false)
+
+(* claude: like Multi_buffers.save_buffer, but asks for confirmation
+ * when the file was modified on disk by another process since we last
+ * read or saved it, to avoid silently overwriting those modifications. *)
+let save_buffer_check (frame : Frame.t) : unit =
+  let buf = frame.frm_buffer in
+  if changed_on_disk buf
+  then
+    Select.select_yes_or_no frame
+      (Printf.sprintf "%s changed on disk; really save (y/n) ?" buf.buf_name)
+      (fun bool -> if bool then Multi_buffers.save_buffer frame)
+    |> ignore
+  else Multi_buffers.save_buffer frame
+[@@interactive]
+
 let exit_hooks = Store.create_abstr "exit_hook"    
 
 (*s: function [[Complex.exit_efuns]] *)

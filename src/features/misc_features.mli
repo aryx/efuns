@@ -15,6 +15,8 @@ val update_time : Efuns.buffer -> unit
 
 val reload : Efuns.action
 val check_file : Efuns.action
+val changed_on_disk : Efuns.buffer -> bool
+val save_buffer_check : Efuns.action
 
 val goto_line : Efuns.action
 val goto_char : Efuns.action

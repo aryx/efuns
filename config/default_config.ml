@@ -191,7 +191,7 @@ let standard_map = [
   (* Saving *)
   (* -------------------------------------------------------- *)
   (*s: saving keys *)
-  [c_x; ControlMap, Char.code 's'], Multi_buffers.save_buffer; 
+  [c_x; ControlMap, Char.code 's'], Misc_features.save_buffer_check; 
   (*x: saving keys *)
   [c_x; NormalMap,  Char.code 's'], Multi_buffers.save_some_buffers;
   [c_x; ControlMap, Char.code 'w'], Multi_buffers.write_buffer; 
@@ -319,7 +319,7 @@ let _ =
   if !!Top_window.file_menu =*= [] then begin
     Top_window.file_menu =:= [
       "Open File", "load_buffer";
-      "Save Buffer", "save_buffer";
+      "Save Buffer", "save_buffer_check";
       (*s: file menu entries *)
       "Kill Buffer", "kill_buffer";
       (*x: file menu entries *)
