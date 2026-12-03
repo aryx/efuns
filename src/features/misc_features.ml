@@ -56,6 +56,11 @@ let reload frame =
   match buf.buf_filename with
     None -> ()
   | Some file ->
+      (* claude: record the mtime of what we are about to read (the file
+       * may have changed again since check_file asked the question).
+       * Doing it before reading means a change in between will at worst
+       * trigger another (harmless) reload question later. *)
+      update_time buf;
       let inc = open_in file in
       let s = Utils.read_string inc in
       close_in inc;
@@ -63,6 +68,10 @@ let reload frame =
       let pos = Text.get_position text point in
       Text.clear buf.buf_text;
       Text.insert_at_end text s;
+      (* claude: the text now matches the file on disk, so mark the buffer
+       * as unmodified. Frame.status_modified alone is not enough: the
+       * status line is recomputed from buf_last_saved at each display. *)
+      buf.buf_last_saved <- Text.version text;
       Text.set_position text point pos;
       List.iter (fun f -> f buf) buf.buf_major_mode.maj_hooks;
       List.iter (fun minor_mode -> List.iter
