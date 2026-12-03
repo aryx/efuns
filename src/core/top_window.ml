@@ -290,6 +290,15 @@ let handle_key top_window modifiers keysym =
     (*e: [[Top_window.handle_key()]] compute mod *)
   in
   let key = (mod_, keysym) in
+  (* claude: a start hook may have changed the active frame, e.g.,
+   * Misc_features.check_file opening a "reload (y/n)" minibuffer when the
+   * file changed on disk. In that case the key (or mouse click) must not be
+   * dispatched to the old frame: it would e.g. insert the char in the text
+   * or, for a click, make the old frame active again, stealing the focus
+   * from the minibuffer so the user could never answer the question.
+   * So we just swallow the event.
+   *)
+  if Eq.phys_equal top_window.top_active_frame frame then
   begin
     try
       (* should lead to an action being triggered and modifying things! *)
