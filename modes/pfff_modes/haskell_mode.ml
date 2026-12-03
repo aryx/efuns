@@ -57,7 +57,7 @@ let mode = Ebuffer.new_major_mode "Haskell(Semgrep)" (Some (fun buf ->
   buf.buf_syntax_table.(Char.code '_') <- true;
   buf.buf_syntax_table.(Char.code '\'') <- true;
 
-  Minor_modes.toggle_minor_on_buf Paren_mode.mode buf;
+  Minor_modes.enable_minor_on_buf Paren_mode.mode buf;
 
   let hooks = Var.get_var buf hooks in
   Hooks.exec_hooks hooks buf;

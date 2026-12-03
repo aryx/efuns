@@ -27,6 +27,14 @@ let toggle_minor_on_buf mode = fun buf ->
   then Ebuffer.del_minor_mode buf mode
   else Ebuffer.set_minor_mode buf mode
 
-let toggle_minor mode = fun frame -> 
+(* claude: idempotent version of toggle_minor_on_buf, to use in major mode
+ * hooks. Those hooks can be run more than once on the same buffer (e.g.,
+ * by Misc_features.reload), and toggling would then disable the minor mode.
+ *)
+let enable_minor_on_buf mode = fun buf ->
+  if not (Ebuffer.has_minor_mode buf mode)
+  then Ebuffer.set_minor_mode buf mode
+
+let toggle_minor mode = fun frame ->
   let buf = frame.frm_buffer in
   toggle_minor_on_buf mode buf

@@ -73,7 +73,7 @@ let mode = Ebuffer.new_major_mode "Noweb(Pfff)" (Some (fun buf ->
    *)
   tbl.(Char.code '_') <- true;
 
-  Minor_modes.toggle_minor_on_buf Paren_mode.mode buf;
+  Minor_modes.enable_minor_on_buf Paren_mode.mode buf;
 
   let hooks = Var.get_var buf hooks in
   Hooks.exec_hooks hooks buf;
