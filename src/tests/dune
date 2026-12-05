@@ -5,10 +5,14 @@
    efuns_core
    efuns_features
    efuns_major_modes
+   efuns_minor_modes efuns_prog_modes efuns_pfff_modes
    git_wrapper
  )
  ; -40-42: allow type-directed field disambiguation without open
  (ocamlopt_flags (:standard -w -40-42))
  (ocamlc_flags (:standard -w -40-42))
+ ; claude: as src/main, so that all the modes' and features' start hooks
+ ; run in the same order as in efuns (Make_mode's needs Misc_features')
+ (link_flags (-linkall))
  (preprocess (pps ppx_interactive profiling.ppx))
 )

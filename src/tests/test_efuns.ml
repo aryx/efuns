@@ -20,5 +20,6 @@ let () =
       Unit_frame.tests ();
       Unit_search.tests ();
       Unit_magit.tests ();
+      Unit_make_mode.tests ();
     ]
   )
