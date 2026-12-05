@@ -1,13 +1,42 @@
 
-* 0.27 (Q4 2026) (bugfixes)
+* 0.27 (Q4 2026) (bugfixes, files changed on disk, Makefile/mkfile/Buildfile)
+
+** major modes
+- new Makefile mode for GNU make's Makefile, Plan 9 mk's mkfile, and
+  tiny-build's Buildfile, using the parser and highlighter shared with
+  codemap (semgrep-pfff-langs/languages-build/makefile/), replacing
+  the regexp-based one
+  (thx Claude)
+
+** features
+- ask for confirmation before saving a file changed on disk by another
+  process (C-x C-s)
+  (thx Claude)
 
 ** bugfixes
 - fix the same file being opened in two different buffers when accessed
   through two different paths (e.g., via a symlink, as with M-x compile
   errors): edt_files is now keyed by a portable Utils.realpath
   (thx Claude)
+- fix the buffer shown as modified (**) after a reload from disk
+  (thx Claude)
+- fix minor modes (e.g., Merlin, Paren) toggled off after a reload from
+  disk: major mode hooks now enable them instead of toggling them
+  (thx Claude)
+- fix the y of the 'reload (y/n)' question inserted in the text when the
+  question was triggered by a mouse click
+  (thx Claude)
+- fix a freeze on Markdown files with a code fence not closed before
+  the end of the file
+  (thx Claude)
 
-* -----------------------------------------------------------
+** build infra
+- fix the build on macOS (bash 3.2)
+  (thx Claude)
+
+** internals
+- use ocaml-caps as the caps/ submodule, ported to its current API
+  (thx Claude)
 
 * 0.26 (Q1 2026) (bugfixes, configure, magit, Haskell/Zig/Yaml/Dockerfile/Markdown)
 # start to use Claude Code
